@@ -1,0 +1,62 @@
+\section{Punto 2}
+Para realizar el test de ANOVA, partimos de la hipótesis nula $H_0$ de que todas las medias son iguales, y la hipótesis alternativa $H_1$ es que al menos una media es distinta.
+
+Calculamos el estadístico $F$ como:
+\begin{equation}
+    F = \frac{\text{variabilidad entre grupos}}{\text{variabilidad dentro de los grupos}}
+    = \cfrac{\cfrac{\sum_i^k n_i\,(\overline{y}_i - \overline{y})^2}{k-1}}{\cfrac{\sum_i^k \sum_j^{n_i} (y_{ij} - \overline{y}_i)^2}{N-k}}
+\end{equation}
+
+Y luego obtenemos el p-valor con la función de supervivencia de la distribución F del paquete de python scipy.
+
+Obtenemos los siguientes valores para el estadístico y el p-valor:
+\begin{gather}
+    % F = 0.0567 \\
+    % p = 0.9940
+    F = 20.68 \\
+    p = 1.10\,10^{-16}
+\end{gather}
+% Por lo tanto, no podemos rechazar, con confianza del 95\%, que las ventas esperadas de todas las tiendas son iguales.
+Por lo tanto, podemos rechazar, con confianza del 95\%, la hipótesis nula de que las ventas esperadas de todas las tiendas son iguales, y decir que al menos una es distinta.
+
+A continuación tenemos el código utilizado:
+\begin{minted}[breaklines]{python}
+from scipy import stats
+import pandas as pd
+
+# Definimos los nombres de los supermercados
+supermercados = ["Santa Ana", "La Floresta", "Los Cedros", "Palermo", "Córdoba"]
+
+# Dividimos el dataset entre los supermercados
+data_por_sm = [pd.read_excel('Datos_TP_final_23Co2025_a2326.xlsx', sheet_name=supermercado) for i, supermercado in enumerate(supermercados)]
+
+# Calculamos la media de cada supermercado y la media global
+media_por_sm = [data_super['Ventas'].mean() for data_super in data_por_sm]
+media_global = pd.concat(data_por_sm)['Ventas'].mean()
+
+k = len(supermercados)
+N = len(pd.concat(data_por_sm)['Ventas'])
+
+# Calculamos el término de variabilidad entre grupos
+var_entre_grupos = sum(
+    len(data_por_sm[i]['Ventas']) * (media_por_sm[i] - media_global)**2 
+    for i in range(k)
+) / (k - 1)
+
+# Calculamos el término de variabilidad dentro de cada grupo
+var_dentro_grupos = sum(
+    sum(
+        (data_por_sm[i]['Ventas'][j] - media_por_sm[i])**2 
+        for j in range(len(data_por_sm[i]['Ventas'])) 
+    ) for i in range(k)
+) /(N-k)
+
+# Calculamos el valor del estadístico F
+F = var_entre_grupos / var_dentro_grupos
+print(f"F = {F:.4f}")
+
+# Calculamos el p-valor 
+p = stats.f.sf(F, k-1, N-k)
+print(f"p = {p}")
+\end{minted}
+

@@ -1,0 +1,144 @@
+% \documentclass[spanish]{report}
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc} %tipo de letra
+
+\usepackage[spanish,es-noquoting,es-tabla]{babel} %idioma
+% \usepackage{babel} %idioma
+\usepackage{graphicx} 
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage[a4paper, headsep=24pt, headheight=2cm]{geometry}
+\usepackage{anysize} 
+\usepackage{accents}
+\usepackage{changepage}
+\usepackage{caption}
+\usepackage[affil-it]{authblk}
+\usepackage{physics}
+\usepackage{minted}
+\usepackage{listings}
+% \usepackage{hyperref}%para poner hiperreferencias, tipo links
+\usepackage{esint}
+\usepackage{titling}
+\usepackage{bm}
+\usepackage{import}
+\usepackage[final]{pdfpages}
+\usepackage{cancel}
+\usepackage{soul}
+\usepackage{layouts}
+\usepackage{draftfigure}
+\usepackage{csvsimple}
+\usepackage{longtable}
+\usepackage{makecell}
+\usepackage{xspace}
+
+\usepackage{blindtext}
+\usepackage{chemfig}%ecuaciones químicas
+\usepackage{chemformula}%idem
+\usepackage[version=4]{mhchem}%idem
+\usepackage{siunitx}%unidades del sistema internacional
+\usepackage{enumitem}
+
+\usepackage{verbatim}
+\usepackage{amsmath}%matematica
+%\setcounter{MaxMatrixCols}{20}
+
+\usepackage{array,booktabs}
+\usepackage{tabularray}
+
+%\usepackage[separate-uncertainty = true]{siunitx}
+%\sisetup{output-decimal-marker = {,}}
+%\usepackage{placeins}
+
+%\usepackage{mathabx}
+\usepackage{amssymb}
+\usepackage{gensymb}
+
+\usepackage{tikz}
+% \usepackage{tikz-3dplot}
+\usepackage{tikzscale}
+\usetikzlibrary{babel}
+\usetikzlibrary{calc}
+\usetikzlibrary{arrows}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{positioning}
+\usetikzlibrary{external}
+\usetikzlibrary{backgrounds}
+\usetikzlibrary{shapes}
+
+\usepackage{fancyhdr}
+\pagestyle{plain}
+
+\usepackage{framed}%para frames en todo entorno
+
+\usepackage{subcaption}
+\usepackage[export]{adjustbox}
+\usepackage{wrapfig}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage{filecontents}
+
+\usepackage{pgfgantt}
+\usepackage{mathrsfs}
+
+\usepackage{hyperref}
+\hypersetup{
+%bookmarks=true,         % show bookmarks bar
+unicode=true,          % non-Latin characters in Acrobat’s bookmarks
+pdftoolbar=true,        % show Acrobat’s toolbar?
+pdfmenubar=true,        % show Acrobat’s menu?
+pdffitwindow=false,     % window fit to page when opened
+pdftitle={Juan Ignacio Teich},    % title
+pdfauthor={Juan Ignacio Teich},     % author
+pdfsubject={},          % subject of the document
+pdfkeywords={},
+colorlinks=true,        % false: boxed links, true: colored links
+linkcolor=black,        % color of internal links (change box color with linkbordercolor)
+citecolor=black,        % color of links to bibliography
+filecolor=magenta,      % color of file links
+urlcolor=black           % color of external links
+}
+\usepackage{multicol}
+\usepackage{outlines}
+
+\newcommand{\thetitle}{Tesis de Ingeniería Mecánica}
+\newcommand{\theauthorJT}{Juan Ignacio Teich}
+
+\usepackage{fancyhdr}
+\usepackage[T1]{fontenc}
+\pagestyle{fancy}
+\fancyhf{}
+% \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+% \fancyhead[L]{\nouppercase{\chaptername~ \thechapter}}
+% \fancyhead[C]{\leftmark}
+\fancyhead[R]{\href{mailto:jteich@fi.uba.ar}{\theauthorJT}}
+\usepackage{lastpage}
+\rfoot{\thepage}
+\allowdisplaybreaks
+\newcommand{\Cancel}[2][black]{{\color{#1}\cancel{\color{black}#2}}}
+
+\usepackage{sectsty}
+
+\tikzset{
+every picture/.append style={
+  execute at begin picture={\deactivatequoting},
+  execute at end picture={\activatequoting}
+  }
+}
+
+\usepackage[numbers]{natbib}
+% \bibliographystyle{plainnatsp}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\begin{document}
+
+\includepdf{TP_Final_PEIA_23Co2025.pdf}
+\include{pto1.tex}
+\include{pto2.tex}
+\include{pto3.tex}
+
+% \bibliography{bibliografia}
+\end{document}

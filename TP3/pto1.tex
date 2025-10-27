@@ -1,0 +1,80 @@
+\section{Punto 1}
+Para calcular el intervalo de confianza bilateral empírico, dada una significancia, tenemos en primer lugar que el intervalo vendrá dado por:
+\begin{equation}
+    (\mu - k\cdot\sigma, \mu + k\cdot\sigma),
+\end{equation}
+donde $\mu$ es la media de la muestra, $\sigma$ es el desvío estándar de la muestra, y $k$ es el valor crítico para la confianza o significancia dada. Si la distribución es normal, con una significancia del $95\%$ se tiene $k=1.96$, y para una significancia del $99\%$ se tiene $k=2.575$.
+
+Los intervalos de confianza obtenidos son:
+\begin{table}[hbt!]
+    \centering
+    \begin{tabular}{cccc}
+        \textbf{Mes} & \textbf{Media} & \textbf{Confianza 95\%} & \textbf{Confianza 99\%} \\
+        Enero        & 14713          & (13813, 15614)          & (13531, 15896)          \\
+        Febrero      & 17509          & (16564, 18455)          & (16268, 18751)          \\
+        Marzo        & 19355          & (18422, 20288)          & (18129, 20581)          \\
+        Abril        & 17464          & (16559, 18370)          & (16275, 18654)          \\
+        Mayo         & 19892          & (19036, 20747)          & (18767, 21016)          \\
+        Junio        & 20399          & (19525, 21274)          & (19251, 21548)          \\
+        Julio        & 19732          & (18686, 20778)          & (18358, 21106)          \\
+        Agosto       & 19908          & (18921, 20895)          & (18611, 21205)          \\
+        Septiembre   & 20100          & (19256, 20944)          & (18991, 21209)          \\
+        Octubre      & 19059          & (17958, 20160)          & (17613, 20505)          \\
+        Noviembre    & 19616          & (18607, 20624)          & (18290, 20941)          \\
+        Diciembre    & 17853          & (16821, 18885)          & (16497, 19209)                     
+    \end{tabular}
+    \caption{Intervalos de confianza de ventas por mes para supermercado Santa Ana}
+\end{table}
+
+A continuación tenemos el código python con el que se implementó el ejercicio:
+\begin{minted}[breaklines]{python}
+import pandas as pd
+
+# Importamos el archivo excel
+data = pd.read_excel('Datos_TP_final_23Co2025_a2326.xlsx', sheet_name="Santa Ana")
+
+# Convertimos la columna Fecha al formato datetime de pandas
+data['Fecha'] = pd.to_datetime(data['Fecha'])
+
+# Dividimos el dataset por mes
+data_per_month = []
+for i in range(1,13):
+    data_per_month.append(data[data['Fecha'].dt.month == i])
+
+confidence_intervals = []
+months = [
+    "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
+    "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+]
+
+for i in range(12):
+    data_month = data_per_month[i]
+
+    # Computamos media y desvío estándar
+    mean = data_month['Ventas'].mean()
+    std_dev= data_month['Ventas'].std()
+    std_error = std_dev / np.sqrt(len(data_month['Ventas']))
+
+    # Computamos intervalos de confianza al 95\%
+    confidence_interval_95 = [
+        round(mean - std_error * 1.96),
+        round(mean + std_error * 1.96),
+    ]
+
+    # Computamos intervalos de confianza al 99\%
+    confidence_interval_99 = [
+        round(mean - std_error * 2.575),
+        round(mean + std_error * 2.575),
+    ]
+
+    # Guardamos los resultados
+    confidence_intervals.append([
+        months[i], round(mean), confidence_interval_95[0], confidence_interval_95[1] , confidence_interval_99[0], confidence_interval_99[1],
+    ])
+
+results = pd.DataFrame(
+    confidence_intervals,
+    columns=["Mes", "Media", "Confianza 95\% min", "Confianza 95\% max", "Confianza 99\% min", "Confianza 99\% max",]
+)
+\end{minted}
+
