@@ -1,0 +1,46 @@
+\section{Punto 3}
+En primer lugar, identificamos las tiendas con mayor y menor promedio de ventas: Los Cedros y Palermo, respectivamente.
+
+Calculamos el estadístico $t$ correpondiente a la prueba de diferencia de medias igual a $d_0$ con varianza desconocida:
+\begin{equation}
+    t = \cfrac{(\overline{x}_1 - \overline{x}_2) - d_0}{\sqrt{\nicefrac{s_1^2}{n_1} + \nicefrac{s_2^2}{n_2}}}
+\end{equation}
+Luego el p-valor lo obtenemos con la distribución t-Student, la cual implementamos por medio del paquete scipy, que equivale a computar $P(T>t)$.
+
+Los valores obtenidos para el estadístico y el p-valor son los siguientes:
+\begin{gather}
+    t = 8.2605 \\ 
+    p = 6.83\,10^{-16}
+\end{gather}
+Por lo tanto, dado el muy bajo valor del p-valor, rechazamos la hipótesis de que la diferencia entre las medias máxima y mínima es igual a 0.
+
+Por el gran tamaño de las muestras también lo podríamos haber calculado considerando varianzas conocidas y utilizando la distribución normal. Al hacer ese procedimiento obtenemos un p-valor de $1.45\,10^{-16}$, es decir, prácticamente el mismo valor que con la distribución t-Student.
+
+
+A continuación se tiene el código python utilizado:
+\begin{minted}[breaklines]{python}
+# Buscamos el supermercado con la máxima media y guardamos los valores que nos interesan
+idx_max_mean = np.argmax(media_por_sm)
+max_mean = media_por_sm[idx_max_mean]
+max_mean_std = data_por_sm[idx_max_mean]['Ventas'].std()
+max_mean_n = len(data_por_sm[idx_max_mean]['Ventas'])
+print(f"El supermercado con la mayor media es {supermercados[idx_max_mean]}")
+
+# Buscamos el supermercado con la menor media y guardamos los valores que nos interesan
+idx_min_mean = np.argmin(media_por_sm)
+min_mean = media_por_sm[idx_min_mean]
+min_mean_std = data_por_sm[idx_min_mean]['Ventas'].std()
+min_mean_n = len(data_por_sm[idx_max_mean]['Ventas'])
+print(f"El supermercado con la menor media es {supermercados[idx_min_mean]}")
+
+# Calculamos el estadístico t
+t = (max_mean - min_mean) / np.sqrt(max_mean_std**2/max_mean_n + min_mean_std**2/min_mean_n)
+print(f"Estadístico t = {t}")
+
+# Calculamos los grados de libertad de la distribución t-Student
+t_degrees = (max_mean_std**2 / max_mean_n + min_mean_std**2 / min_mean_n)**2 / ( (max_mean_std**2/max_mean_n)**2/(max_mean_n-1) + (min_mean_std**2/min_mean_n)**2/(min_mean_n-1))
+
+# Calculamos el p-valor
+p = 2*stats.t.sf(abs(t), df=round(t_degrees))
+print(f"p = {p}")
+\end{minted}
